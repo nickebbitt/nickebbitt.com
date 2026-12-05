@@ -3,6 +3,20 @@
     "displayName": "Old Rivingtonians Football Club Under 13s",
     "sourceTeamReference": "Old Rivingtonians Under 13s"
   },
+  "teamShortNames": {
+    "Old Rivingtonians Sports Club U13 Old Ri": "Old Rivingtonians",
+    "Abraham Moss Warriors U13 Abraham Moss W": "Abraham Moss Warriors",
+    "Astley & Tyldesley J.F.C. U13 Eagles": "Astley & Tyldesley Eagles",
+    "Bolton Wyresdale U13 Bolton Wyresdale AF": "Bolton Wyresdale",
+    "Crompton FC Academy U13 Crompton Juniors": "Crompton Juniors",
+    "Daisy Hill Junior U13 Pumas": "Daisy Hill Pumas",
+    "Hindley Town U13 Barbarians": "Hindley Town Barbarians",
+    "Little Lever Sports Club Junior U13 Tige": "Little Lever Tigers",
+    "Moss Bank Junior U13 Yellows": "Moss Bank Yellows",
+    "North Walkden U13 Falcons": "North Walkden Falcons",
+    "Oxford Grove Junior U13 Tigers": "Oxford Grove Tigers",
+    "Tiki Taka U13 Leverkusen": "Tiki Taka Leverkusen"
+  },
   "matches": [
     {
       "matchId": "result-moss-bank",

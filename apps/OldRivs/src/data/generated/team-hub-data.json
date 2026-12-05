@@ -5,14 +5,14 @@
   },
   "source": {
     "sourceName": "Club-maintained local data",
-    "lastSuccessfulImportAt": "2026-12-05T17:16:05.254Z",
+    "lastSuccessfulImportAt": "2026-12-05T20:17:00.254Z",
     "status": "current"
   },
   "fixtures": [
     {
       "id": "fixture-abraham-moss-2026-10-10",
       "scheduledAt": "2026-10-10T09:00:00.000Z",
-      "opponent": "Abraham Moss Warriors U13 Abraham Moss W",
+      "opponent": "Abraham Moss Warriors",
       "venue": "Abraham Moss Warriors U13 Abraham Moss W",
       "competition": "U13 Section D",
       "homeAway": "away",
@@ -21,7 +21,7 @@
     {
       "id": "fixture-little-lever-2026-10-24",
       "scheduledAt": "2026-10-24T09:00:00.000Z",
-      "opponent": "Little Lever Sports Club Junior U13 Tige",
+      "opponent": "Little Lever Tigers",
       "venue": "Little Lever Sports Club Junior U7 Tiger",
       "competition": "U13 Section D",
       "homeAway": "away",
@@ -30,7 +30,7 @@
     {
       "id": "fixture-moss-bank-2026-11-28",
       "scheduledAt": "2026-11-28T09:00:00.000Z",
-      "opponent": "Moss Bank Junior U13 Yellows",
+      "opponent": "Moss Bank Yellows",
       "venue": "CHURCH ROAD PLAYING FIELDS",
       "competition": "U13 Section D",
       "homeAway": "away",
@@ -39,7 +39,7 @@
     {
       "id": "fixture-crompton-2026-12-12",
       "scheduledAt": "2026-12-12T09:00:00.000Z",
-      "opponent": "Crompton FC Academy U13 Crompton Juniors",
+      "opponent": "Crompton Juniors",
       "venue": "Crompton FC Academy U8",
       "competition": "U13 Section D",
       "homeAway": "away",
@@ -48,7 +48,7 @@
     {
       "id": "fixture-bolton-w-2026-12-19",
       "scheduledAt": "2026-12-19T09:00:00.000Z",
-      "opponent": "Bolton Wyresdale U13 Bolton Wyresdale AF",
+      "opponent": "Bolton Wyresdale",
       "competition": "U13 Section D",
       "homeAway": "home",
       "status": "scheduled"
@@ -56,7 +56,7 @@
     {
       "id": "fixture-oxford-grove-2027-01-09",
       "scheduledAt": "2027-01-09T09:00:00.000Z",
-      "opponent": "Oxford Grove Junior U13 Tigers",
+      "opponent": "Oxford Grove Tigers",
       "venue": "Oxford Grove Junior U9 Tigers",
       "competition": "U13 Section D",
       "homeAway": "away",
@@ -65,7 +65,7 @@
     {
       "id": "fixture-abraham-moss-2027-01-16",
       "scheduledAt": "2027-01-16T09:00:00.000Z",
-      "opponent": "Abraham Moss Warriors U13 Abraham Moss W",
+      "opponent": "Abraham Moss Warriors",
       "competition": "U13 Section D",
       "homeAway": "home",
       "status": "scheduled"
@@ -73,7 +73,7 @@
     {
       "id": "fixture-hindley-2027-01-23",
       "scheduledAt": "2027-01-23T09:00:00.000Z",
-      "opponent": "Hindley Town U13 Barbarians",
+      "opponent": "Hindley Town Barbarians",
       "venue": "Hindley Town U9 Barbaians",
       "competition": "U13 Section D",
       "homeAway": "away",
@@ -82,7 +82,7 @@
     {
       "id": "fixture-little-lever-2027-01-30",
       "scheduledAt": "2027-01-30T09:00:00.000Z",
-      "opponent": "Little Lever Sports Club Junior U13 Tige",
+      "opponent": "Little Lever Tigers",
       "competition": "U13 Section D",
       "homeAway": "home",
       "status": "scheduled"
@@ -90,7 +90,7 @@
     {
       "id": "fixture-daisy-hill-2027-02-06",
       "scheduledAt": "2027-02-06T09:00:00.000Z",
-      "opponent": "Daisy Hill Junior U13 Pumas",
+      "opponent": "Daisy Hill Pumas",
       "venue": "Daisy Hill Junior U13 Pumas",
       "competition": "U13 Section D",
       "homeAway": "away",
@@ -99,7 +99,7 @@
     {
       "id": "fixture-north-walkden-2027-02-13",
       "scheduledAt": "2027-02-13T09:00:00.000Z",
-      "opponent": "North Walkden U13 Falcons",
+      "opponent": "North Walkden Falcons",
       "competition": "U13 Section D",
       "homeAway": "home",
       "status": "scheduled"
@@ -109,7 +109,7 @@
     {
       "id": "result-moss-bank",
       "completedAt": "2026-09-05",
-      "opponent": "Moss Bank Junior U13 Yellows",
+      "opponent": "Moss Bank Yellows",
       "homeAway": "home",
       "teamScore": 4,
       "opponentScore": 2,
@@ -139,7 +139,7 @@
     {
       "id": "result-at-eagles",
       "completedAt": "2026-09-12",
-      "opponent": "Astley & Tyldesley J.F.C. U13 Eagles",
+      "opponent": "Astley & Tyldesley Eagles",
       "homeAway": "away",
       "teamScore": 1,
       "opponentScore": 3,
@@ -157,7 +157,7 @@
     {
       "id": "result-crompton",
       "completedAt": "2026-09-19",
-      "opponent": "Crompton FC Academy U13 Crompton Juniors",
+      "opponent": "Crompton Juniors",
       "homeAway": "home",
       "teamScore": 4,
       "opponentScore": 3,
@@ -185,7 +185,7 @@
     {
       "id": "result-bolton-w",
       "completedAt": "2026-09-26",
-      "opponent": "Bolton Wyresdale U13 Bolton Wyresdale AF",
+      "opponent": "Bolton Wyresdale",
       "homeAway": "away",
       "teamScore": 9,
       "opponentScore": 0,
@@ -234,7 +234,7 @@
     {
       "id": "result-oxford-grove",
       "completedAt": "2026-10-03",
-      "opponent": "Oxford Grove Junior U13 Tigers",
+      "opponent": "Oxford Grove Tigers",
       "homeAway": "home",
       "teamScore": 5,
       "opponentScore": 2,
@@ -269,7 +269,7 @@
     {
       "id": "fixture-tiki-taka-2026-10-10",
       "completedAt": "2026-10-10",
-      "opponent": "Tiki Taka U13 Leverkusen",
+      "opponent": "Tiki Taka Leverkusen",
       "homeAway": "away",
       "competition": "U13s Players Cup",
       "teamScore": 6,
@@ -309,7 +309,7 @@
     {
       "id": "fixture-hindley-2026-10-17",
       "completedAt": "2026-10-17",
-      "opponent": "Hindley Town U13 Barbarians",
+      "opponent": "Hindley Town Barbarians",
       "homeAway": "home",
       "competition": "U13 Section D",
       "teamScore": 4,
@@ -373,7 +373,7 @@
     {
       "id": "fixture-daisy-hill-2026-11-07",
       "completedAt": "2026-11-07",
-      "opponent": "Daisy Hill Junior U13 Pumas",
+      "opponent": "Daisy Hill Pumas",
       "homeAway": "home",
       "competition": "U13 Section D",
       "teamScore": 7,
@@ -414,7 +414,7 @@
     {
       "id": "fixture-north-walkden-2026-11-14",
       "completedAt": "2026-11-14",
-      "opponent": "North Walkden U13 Falcons",
+      "opponent": "North Walkden Falcons",
       "homeAway": "away",
       "competition": "U13 Section D",
       "teamScore": 2,
@@ -438,7 +438,7 @@
     {
       "id": "fixture-astley-2026-12-05",
       "completedAt": "2026-12-05",
-      "opponent": "Astley & Tyldesley J.F.C. U13 Eagles",
+      "opponent": "Astley & Tyldesley Eagles",
       "homeAway": "home",
       "competition": "U13 Section D",
       "teamScore": 4,
@@ -472,7 +472,7 @@
     "entries": [
       {
         "position": 1,
-        "teamName": "Old Rivingtonians Sports Club U13 Old Ri",
+        "teamName": "Old Rivingtonians",
         "played": 8,
         "won": 7,
         "drawn": 0,
@@ -482,7 +482,7 @@
       },
       {
         "position": 2,
-        "teamName": "Astley & Tyldesley J.F.C. U13 Eagles",
+        "teamName": "Astley & Tyldesley Eagles",
         "played": 6,
         "won": 4,
         "drawn": 1,
@@ -492,7 +492,7 @@
       },
       {
         "position": 3,
-        "teamName": "Hindley Town U13 Barbarians",
+        "teamName": "Hindley Town Barbarians",
         "played": 8,
         "won": 4,
         "drawn": 1,
@@ -502,7 +502,7 @@
       },
       {
         "position": 4,
-        "teamName": "Moss Bank Junior U13 Yellows",
+        "teamName": "Moss Bank Yellows",
         "played": 7,
         "won": 3,
         "drawn": 2,
@@ -512,7 +512,7 @@
       },
       {
         "position": 5,
-        "teamName": "Crompton FC Academy U13 Crompton Juniors",
+        "teamName": "Crompton Juniors",
         "played": 7,
         "won": 3,
         "drawn": 1,
@@ -522,7 +522,7 @@
       },
       {
         "position": 6,
-        "teamName": "Oxford Grove Junior U13 Tigers",
+        "teamName": "Oxford Grove Tigers",
         "played": 5,
         "won": 3,
         "drawn": 0,
@@ -532,7 +532,7 @@
       },
       {
         "position": 7,
-        "teamName": "Abraham Moss Warriors U13 Abraham Moss W",
+        "teamName": "Abraham Moss Warriors",
         "played": 6,
         "won": 2,
         "drawn": 3,
@@ -542,7 +542,7 @@
       },
       {
         "position": 8,
-        "teamName": "North Walkden U13 Falcons",
+        "teamName": "North Walkden Falcons",
         "played": 7,
         "won": 2,
         "drawn": 1,
@@ -552,7 +552,7 @@
       },
       {
         "position": 9,
-        "teamName": "Bolton Wyresdale U13 Bolton Wyresdale AF",
+        "teamName": "Bolton Wyresdale",
         "played": 7,
         "won": 2,
         "drawn": 0,
@@ -562,7 +562,7 @@
       },
       {
         "position": 10,
-        "teamName": "Little Lever Sports Club Junior U13 Tige",
+        "teamName": "Little Lever Tigers",
         "played": 7,
         "won": 2,
         "drawn": 0,
@@ -572,7 +572,7 @@
       },
       {
         "position": 11,
-        "teamName": "Daisy Hill Junior U13 Pumas",
+        "teamName": "Daisy Hill Pumas",
         "played": 8,
         "won": 1,
         "drawn": 1,

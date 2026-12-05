@@ -46,3 +46,6 @@ npm run publish:local-data
 
 The command validates every match, contribution, league-table entry, and approved player statistic
 before atomically replacing the public data files. Invalid updates leave the live snapshot unchanged.
+
+Team names can stay exactly as the league site writes them. `teamShortNames` maps each full name to
+the shorter name shown on the site; add an entry when a new team appears, or its full name is shown.

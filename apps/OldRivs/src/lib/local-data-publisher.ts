@@ -18,6 +18,8 @@ const match = z.object({
 });
 const localUpdateSchema = z.object({
   team: z.object({ displayName: z.string().min(1), sourceTeamReference: z.string().min(1) }).strict(),
+  // Full league names mapped to the shorter names shown on the site; unlisted teams keep their full name.
+  teamShortNames: z.record(z.string().min(1), z.string().min(1)).default({}),
   matches: z.array(match).superRefine((items, context) => items.forEach((item, index) => {
     if (items.findIndex((other) => other.matchId === item.matchId) !== index) context.addIssue({ code: "custom", message: "matchId values must be unique.", path: [index, "matchId"] });
   })),
@@ -29,8 +31,9 @@ export type LocalTeamUpdate = z.infer<typeof localUpdateSchema>;
 
 export function createPublishedLocalData(input: unknown, updatedAt = new Date()): { snapshot: TeamHubSnapshot; playerStatistics: PlayerStatistic[] } {
   const update = localUpdateSchema.parse(input);
-  const fixtures = update.matches.filter((item) => !["confirmed", "pending"].includes(item.status)).map((item) => fixtureSchema.parse({ id: item.matchId, scheduledAt: item.scheduledAt, opponent: item.opponent, homeAway: item.homeAway, status: item.status, venue: item.venue, competition: item.competition }));
-  const results = update.matches.filter((item) => ["confirmed", "pending"].includes(item.status)).map((item) => resultSchema.parse({ id: item.matchId, completedAt: item.completedAt, opponent: item.opponent, homeAway: item.homeAway, competition: item.competition, status: item.status, teamScore: item.teamScore, opponentScore: item.opponentScore, goalContributions: item.contributions, coachesPlayerOfTheMatch: item.coachesPlayerOfTheMatch, parentsPlayersOfTheMatch: item.parentsPlayersOfTheMatch }));
+  const shortName = (teamName: string) => update.teamShortNames[teamName] ?? teamName;
+  const fixtures = update.matches.filter((item) => !["confirmed", "pending"].includes(item.status)).map((item) => fixtureSchema.parse({ id: item.matchId, scheduledAt: item.scheduledAt, opponent: shortName(item.opponent), homeAway: item.homeAway, status: item.status, venue: item.venue, competition: item.competition }));
+  const results = update.matches.filter((item) => ["confirmed", "pending"].includes(item.status)).map((item) => resultSchema.parse({ id: item.matchId, completedAt: item.completedAt, opponent: shortName(item.opponent), homeAway: item.homeAway, competition: item.competition, status: item.status, teamScore: item.teamScore, opponentScore: item.opponentScore, goalContributions: item.contributions, coachesPlayerOfTheMatch: item.coachesPlayerOfTheMatch, parentsPlayersOfTheMatch: item.parentsPlayersOfTheMatch }));
   const awardTotals = new Map<string, { coaches: number; parents: number }>();
   const baileyCleanSheets = update.matches.filter((item) => item.status === "confirmed" && item.opponentScore === 0).length;
   for (const item of update.matches) {
@@ -47,7 +50,7 @@ export function createPublishedLocalData(input: unknown, updatedAt = new Date())
     coachesPlayerOfTheMatchAwards: awardTotals.get(player.playerName)?.coaches ?? 0,
     parentsPlayerOfTheMatchAwards: awardTotals.get(player.playerName)?.parents ?? 0
   }));
-  return { snapshot: snapshotSchema.parse({ team: update.team, source: { sourceName: "Club-maintained local data", lastSuccessfulImportAt: updatedAt.toISOString(), status: "current" }, fixtures, results, standings: { status: "current", entries: update.standings } }), playerStatistics };
+  return { snapshot: snapshotSchema.parse({ team: update.team, source: { sourceName: "Club-maintained local data", lastSuccessfulImportAt: updatedAt.toISOString(), status: "current" }, fixtures, results, standings: { status: "current", entries: update.standings.map((entry) => ({ ...entry, teamName: shortName(entry.teamName) })) } }), playerStatistics };
 }
 
 export async function publishLocalData(sourcePath: string, outputDirectory: string, updatedAt?: Date): Promise<void> {
