@@ -44,11 +44,11 @@ function MatchRows({ title, matches, now }: { title: string; matches: Match[]; n
 function MatchRow({ match, now }: { match: Match; now: number }) {
   const outcome = outcomeOf(match);
   const competition = competitionType(match.competition);
-  const meta = [match.homeAway === "home" ? "Home" : "Away", competition !== "League" && competition, match.kind === "fixture" && match.venue].filter(Boolean).join(" · ");
+  const meta = [match.homeAway === "home" ? "Home" : "Away", competition !== "League" && competition].filter(Boolean).join(" · ");
   const status = outcome ? undefined : rowStatus(match, now);
   const row = <>
     <span className="match-row__date">{new Date(match.date).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" })}</span>
-    <span className="match-row__main"><strong>{match.opponent}</strong><span className="match-row__meta">{meta}</span></span>
+    <span className="match-row__main"><strong>{match.opponent}</strong><span className="match-row__meta">{meta}{match.kind === "fixture" && match.venue && <> · <Venue match={match} /></>}</span></span>
     {outcome && <span className="match-row__outcome"><span className={`result-badge result-badge--${outcome.result.toLowerCase()}`}><span aria-hidden="true">{outcome.result[0]}</span><span className="visually-hidden">{outcome.result}</span></span>{outcome.score}</span>}
     {status && <span className="match-row__status">{status}</span>}
   </>;
@@ -74,7 +74,7 @@ function MatchCard({ match, label, expanded, onExpand }: { match: Match; label: 
     <span className="match-meta" aria-label={`Date: ${date}`}><span className="match-icon" aria-hidden="true">📅</span>{date}</span>
     <span className="match-meta" aria-label={`Location: ${location}`}><span className="match-icon" aria-hidden="true">{match.homeAway === "home" ? "🏠" : "✈"}</span>{location}</span>
     <span className="match-meta" aria-label={`Competition: ${competition}`}><span className="match-icon" aria-hidden="true">{competition === "League" ? "🏆" : competition === "Cup" ? "🥇" : "🤝"}</span>{competition}</span>
-    {!isResult && match.venue && <span>{match.venue}</span>}
+    {match.kind === "fixture" && match.venue && <span className="match-meta"><span className="match-icon" aria-hidden="true">📍</span><Venue match={match} /></span>}
   </>;
 
   return <article className={`match-card ${isResult ? "match-card--result" : "match-card--fixture"}`}>
@@ -88,6 +88,12 @@ function MatchCard({ match, label, expanded, onExpand }: { match: Match; label: 
     </div>
     {expanded && <MatchDetails match={match} id={detailsId} />}
   </article>;
+}
+
+function Venue({ match }: { match: Fixture }) {
+  if (!match.venuePostcode) return <>{match.venue}</>;
+  const query = encodeURIComponent(`${match.venue}, ${match.venuePostcode}`);
+  return <a className="venue-link" href={`https://www.google.com/maps/search/?api=1&query=${query}`} target="_blank" rel="noreferrer">{match.venue}, {match.venuePostcode}<span className="visually-hidden"> (directions, opens Google Maps)</span></a>;
 }
 
 function MatchDetails({ match, id }: { match: Match; id?: string }) {

@@ -16,10 +16,16 @@ const match = z.object({
   if (value.status !== "confirmed" && (value.teamScore !== undefined || value.opponentScore !== undefined)) context.addIssue({ code: "custom", message: "Only confirmed matches can contain scores." });
   if (value.contributions && value.status === "confirmed" && value.contributions.length !== value.teamScore) context.addIssue({ code: "custom", message: "Contributions must equal teamScore." });
 });
+const venue = z.object({ name: z.string().min(1), postcode: z.string().regex(/^[A-Z]{1,2}\d[A-Z\d]? \d[A-Z]{2}$/, "Use a full UK postcode, such as BL6 7SF.").optional() }).strict();
 const localUpdateSchema = z.object({
   team: z.object({ displayName: z.string().min(1), sourceTeamReference: z.string().min(1) }).strict(),
   // Full league names mapped to the shorter names shown on the site; unlisted teams keep their full name.
   teamShortNames: z.record(z.string().min(1), z.string().min(1)).default({}),
+  // Where home matches are played, unless a match gives its own venue.
+  homeVenue: venue.optional(),
+  // League venue text mapped to the ground shown on the site, or null to hide text that isn't a real venue.
+  // Unlisted venue text is shown as it is.
+  venues: z.record(z.string().min(1), venue.nullable()).default({}),
   matches: z.array(match).superRefine((items, context) => items.forEach((item, index) => {
     if (items.findIndex((other) => other.matchId === item.matchId) !== index) context.addIssue({ code: "custom", message: "matchId values must be unique.", path: [index, "matchId"] });
   })),
@@ -32,7 +38,14 @@ export type LocalTeamUpdate = z.infer<typeof localUpdateSchema>;
 export function createPublishedLocalData(input: unknown, updatedAt = new Date()): { snapshot: TeamHubSnapshot; playerStatistics: PlayerStatistic[] } {
   const update = localUpdateSchema.parse(input);
   const shortName = (teamName: string) => update.teamShortNames[teamName] ?? teamName;
-  const fixtures = update.matches.filter((item) => !["confirmed", "pending"].includes(item.status)).map((item) => fixtureSchema.parse({ id: item.matchId, scheduledAt: item.scheduledAt, opponent: shortName(item.opponent), homeAway: item.homeAway, status: item.status, venue: item.venue, competition: item.competition }));
+  const venueOf = (item: z.infer<typeof match>) => {
+    const listed = item.venue === undefined ? undefined : Object.hasOwn(update.venues, item.venue) ? update.venues[item.venue] : { name: item.venue };
+    return listed ?? (item.homeAway === "home" ? update.homeVenue : undefined);
+  };
+  const fixtures = update.matches.filter((item) => !["confirmed", "pending"].includes(item.status)).map((item) => {
+    const place = venueOf(item);
+    return fixtureSchema.parse({ id: item.matchId, scheduledAt: item.scheduledAt, opponent: shortName(item.opponent), homeAway: item.homeAway, status: item.status, venue: place?.name, venuePostcode: place?.postcode, competition: item.competition });
+  });
   const results = update.matches.filter((item) => ["confirmed", "pending"].includes(item.status)).map((item) => resultSchema.parse({ id: item.matchId, completedAt: item.completedAt, opponent: shortName(item.opponent), homeAway: item.homeAway, competition: item.competition, status: item.status, teamScore: item.teamScore, opponentScore: item.opponentScore, goalContributions: item.contributions, coachesPlayerOfTheMatch: item.coachesPlayerOfTheMatch, parentsPlayersOfTheMatch: item.parentsPlayersOfTheMatch }));
   const awardTotals = new Map<string, { coaches: number; parents: number }>();
   const baileyCleanSheets = update.matches.filter((item) => item.status === "confirmed" && item.opponentScore === 0).length;

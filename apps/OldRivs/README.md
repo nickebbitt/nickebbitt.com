@@ -49,3 +49,8 @@ before atomically replacing the public data files. Invalid updates leave the liv
 
 Team names can stay exactly as the league site writes them. `teamShortNames` maps each full name to
 the shorter name shown on the site; add an entry when a new team appears, or its full name is shown.
+
+Venues work the same way. `homeVenue` is the ground used for home matches. `venues` maps the venue text
+the league gives to the ground shown on the site, with a postcode for the Directions link, or to `null`
+to hide text that isn't a real venue (the league often puts a team name there). Unlisted venue text is
+shown as it is.

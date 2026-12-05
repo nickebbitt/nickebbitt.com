@@ -59,4 +59,30 @@ describe("createPublishedLocalData", () => {
     expect(snapshot.results[0].opponent).toBe("Turton Tigers");
     expect(snapshot.standings.entries.map((entry) => entry.teamName)).toEqual(["Old Rivingtonians", "Little Lever Tigers"]);
   });
+
+  it("tidies venues: listed names and postcodes, hidden junk, home ground for home games", () => {
+    const fixture = (matchId: string, homeAway: "home" | "away", venue?: string) => ({ matchId, scheduledAt: "2026-12-12T10:00:00.000Z", opponent: "Rivals", homeAway, status: "scheduled", venue });
+    const { snapshot } = createPublishedLocalData({
+      team: { displayName: "Old Rivingtonians Under 13s", sourceTeamReference: "ORFC U13" },
+      homeVenue: { name: "Home Ground", postcode: "BL6 7SF" },
+      venues: { "CHURCH ROAD PLAYING FIELDS": { name: "Church Road Playing Fields", postcode: "BL1 6HF" }, "Rivals U7 Tigers": null },
+      matches: [
+        fixture("listed", "away", "CHURCH ROAD PLAYING FIELDS"),
+        fixture("hidden", "away", "Rivals U7 Tigers"),
+        fixture("unlisted", "away", "Somewhere Park"),
+        fixture("home", "home"),
+        fixture("away-without-venue", "away")
+      ],
+      standings: [],
+      playerStatistics: []
+    });
+
+    expect(snapshot.fixtures.map(({ id, venue, venuePostcode }) => ({ id, venue, venuePostcode }))).toEqual([
+      { id: "listed", venue: "Church Road Playing Fields", venuePostcode: "BL1 6HF" },
+      { id: "hidden", venue: undefined, venuePostcode: undefined },
+      { id: "unlisted", venue: "Somewhere Park", venuePostcode: undefined },
+      { id: "home", venue: "Home Ground", venuePostcode: "BL6 7SF" },
+      { id: "away-without-venue", venue: undefined, venuePostcode: undefined }
+    ]);
+  });
 });

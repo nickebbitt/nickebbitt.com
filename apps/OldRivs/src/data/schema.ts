@@ -13,6 +13,7 @@ export const fixtureSchema = z.object({
   scheduledAt: z.string().datetime(),
   opponent: z.string().min(1),
   venue: z.string().min(1).optional(),
+  venuePostcode: z.string().min(1).optional(),
   competition: z.string().min(1).optional(),
   homeAway: z.enum(["home", "away"]),
   status: z.enum(["scheduled", "postponed", "cancelled", "unknown"])

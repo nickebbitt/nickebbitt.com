@@ -5,7 +5,7 @@
   },
   "source": {
     "sourceName": "Club-maintained local data",
-    "lastSuccessfulImportAt": "2026-12-05T20:17:00.254Z",
+    "lastSuccessfulImportAt": "2026-12-05T21:28:26.064Z",
     "status": "current"
   },
   "fixtures": [
@@ -13,7 +13,6 @@
       "id": "fixture-abraham-moss-2026-10-10",
       "scheduledAt": "2026-10-10T09:00:00.000Z",
       "opponent": "Abraham Moss Warriors",
-      "venue": "Abraham Moss Warriors U13 Abraham Moss W",
       "competition": "U13 Section D",
       "homeAway": "away",
       "status": "postponed"
@@ -22,7 +21,6 @@
       "id": "fixture-little-lever-2026-10-24",
       "scheduledAt": "2026-10-24T09:00:00.000Z",
       "opponent": "Little Lever Tigers",
-      "venue": "Little Lever Sports Club Junior U7 Tiger",
       "competition": "U13 Section D",
       "homeAway": "away",
       "status": "scheduled"
@@ -31,7 +29,7 @@
       "id": "fixture-moss-bank-2026-11-28",
       "scheduledAt": "2026-11-28T09:00:00.000Z",
       "opponent": "Moss Bank Yellows",
-      "venue": "CHURCH ROAD PLAYING FIELDS",
+      "venue": "Church Road Playing Fields",
       "competition": "U13 Section D",
       "homeAway": "away",
       "status": "scheduled"
@@ -40,7 +38,6 @@
       "id": "fixture-crompton-2026-12-12",
       "scheduledAt": "2026-12-12T09:00:00.000Z",
       "opponent": "Crompton Juniors",
-      "venue": "Crompton FC Academy U8",
       "competition": "U13 Section D",
       "homeAway": "away",
       "status": "scheduled"
@@ -57,7 +54,6 @@
       "id": "fixture-oxford-grove-2027-01-09",
       "scheduledAt": "2027-01-09T09:00:00.000Z",
       "opponent": "Oxford Grove Tigers",
-      "venue": "Oxford Grove Junior U9 Tigers",
       "competition": "U13 Section D",
       "homeAway": "away",
       "status": "scheduled"
@@ -74,7 +70,6 @@
       "id": "fixture-hindley-2027-01-23",
       "scheduledAt": "2027-01-23T09:00:00.000Z",
       "opponent": "Hindley Town Barbarians",
-      "venue": "Hindley Town U9 Barbaians",
       "competition": "U13 Section D",
       "homeAway": "away",
       "status": "scheduled"
@@ -91,7 +86,6 @@
       "id": "fixture-daisy-hill-2027-02-06",
       "scheduledAt": "2027-02-06T09:00:00.000Z",
       "opponent": "Daisy Hill Pumas",
-      "venue": "Daisy Hill Junior U13 Pumas",
       "competition": "U13 Section D",
       "homeAway": "away",
       "status": "scheduled"
