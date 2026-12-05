@@ -6,11 +6,11 @@ test("shows the public team hub with club-maintained results and standings", asy
   await expect(page.getByText("Tiki Taka U13 Leverkusen", { exact: true })).toBeVisible();
   await page.getByRole("article").filter({ hasText: "Latest result" }).getByRole("button", { name: /Show match details/ }).click();
   await expect(page.locator(".match-statistics dt").first()).toHaveAttribute("aria-label", "Goal");
-  await expect(page.getByLabel("All results").getByText("Moss Bank Junior U13 Yellows", { exact: true })).toBeVisible();
-  await page.getByRole("tab", { name: "Fixtures" }).click();
-  await expect(page.getByRole("tab", { name: "Fixtures", selected: true })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Fixtures" })).toBeVisible();
-  await expect(page.locator("#fixtures-panel").getByText("Little Lever Sports Club Junior U13 Tige").first()).toBeVisible();
+  const earlierResults = page.getByRole("list", { name: "Earlier results" });
+  await earlierResults.getByText("Moss Bank Junior U13 Yellows", { exact: true }).last().click();
+  await expect(earlierResults.locator("details[open] .match-statistics")).toBeVisible();
+  await expect(page.getByRole("list", { name: "Coming up" }).getByText("Little Lever Sports Club Junior U13 Tige").first()).toBeVisible();
+  await expect(page.getByRole("tab")).toHaveText(["Matches", "Table", "Stats"]);
   await page.getByRole("tab", { name: "Table" }).click();
   await expect(page.getByRole("tab", { name: "Table", selected: true })).toBeVisible();
   await expect(page.getByText("Old Rivingtonians", { exact: true })).toBeVisible();
