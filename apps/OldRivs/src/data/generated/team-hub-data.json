@@ -5,7 +5,7 @@
   },
   "source": {
     "sourceName": "Club-maintained local data",
-    "lastSuccessfulImportAt": "2026-11-16T09:09:36.974Z",
+    "lastSuccessfulImportAt": "2026-12-05T17:16:05.254Z",
     "status": "current"
   },
   "fixtures": [
@@ -34,14 +34,6 @@
       "venue": "CHURCH ROAD PLAYING FIELDS",
       "competition": "U13 Section D",
       "homeAway": "away",
-      "status": "scheduled"
-    },
-    {
-      "id": "fixture-astley-2026-12-05",
-      "scheduledAt": "2026-12-05T09:00:00.000Z",
-      "opponent": "Astley & Tyldesley J.F.C. U13 Eagles",
-      "competition": "U13 Section D",
-      "homeAway": "home",
       "status": "scheduled"
     },
     {
@@ -440,6 +432,37 @@
       "coachesPlayerOfTheMatch": "Kaydon",
       "parentsPlayersOfTheMatch": [
         "Reuben"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "fixture-astley-2026-12-05",
+      "completedAt": "2026-12-05",
+      "opponent": "Astley & Tyldesley J.F.C. U13 Eagles",
+      "homeAway": "home",
+      "competition": "U13 Section D",
+      "teamScore": 4,
+      "opponentScore": 0,
+      "goalContributions": [
+        {
+          "scorer": "Theo",
+          "detail": "free kick"
+        },
+        {
+          "scorer": "Louie",
+          "assist": "Hamish"
+        },
+        {
+          "scorer": "Kaydon"
+        },
+        {
+          "scorer": "George",
+          "detail": "free kick"
+        }
+      ],
+      "coachesPlayerOfTheMatch": "Louie",
+      "parentsPlayersOfTheMatch": [
+        "Bailey"
       ],
       "status": "confirmed"
     }

@@ -375,9 +375,33 @@
     {
       "matchId": "fixture-astley-2026-12-05",
       "scheduledAt": "2026-12-05T09:00:00.000Z",
+      "completedAt": "2026-12-05",
       "opponent": "Astley & Tyldesley J.F.C. U13 Eagles",
       "homeAway": "home",
-      "status": "scheduled",
+      "status": "confirmed",
+      "teamScore": 4,
+      "opponentScore": 0,
+      "contributions": [
+        {
+          "scorer": "Theo",
+          "detail": "free kick"
+        },
+        {
+          "scorer": "Louie",
+          "assist": "Hamish"
+        },
+        {
+          "scorer": "Kaydon"
+        },
+        {
+          "scorer": "George",
+          "detail": "free kick"
+        }
+      ],
+      "coachesPlayerOfTheMatch": "Louie",
+      "parentsPlayersOfTheMatch": [
+        "Bailey"
+      ],
       "competition": "U13 Section D"
     },
     {

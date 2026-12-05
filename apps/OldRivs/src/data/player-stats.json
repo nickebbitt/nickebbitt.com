@@ -4,9 +4,9 @@
     "appearances": 10,
     "goals": 0,
     "assists": 0,
-    "cleanSheets": 3,
+    "cleanSheets": 4,
     "coachesPlayerOfTheMatchAwards": 1,
-    "parentsPlayerOfTheMatchAwards": 0,
+    "parentsPlayerOfTheMatchAwards": 1,
     "season": "2026/27"
   },
   {
@@ -105,7 +105,7 @@
     "goals": 7,
     "assists": 2,
     "cleanSheets": 0,
-    "coachesPlayerOfTheMatchAwards": 0,
+    "coachesPlayerOfTheMatchAwards": 1,
     "parentsPlayerOfTheMatchAwards": 1,
     "season": "2026/27"
   },
