@@ -285,7 +285,7 @@
       "scheduledAt": "2026-10-24T09:00:00.000Z",
       "opponent": "Little Lever Sports Club Junior U13 Tige",
       "homeAway": "away",
-      "status": "scheduled",
+      "status": "postponed",
       "venue": "Little Lever Sports Club Junior U7 Tiger",
       "competition": "U13 Section D"
     },
@@ -395,7 +395,7 @@
       "scheduledAt": "2026-11-28T09:00:00.000Z",
       "opponent": "Moss Bank Junior U13 Yellows",
       "homeAway": "away",
-      "status": "scheduled",
+      "status": "postponed",
       "venue": "CHURCH ROAD PLAYING FIELDS",
       "competition": "U13 Section D"
     },
