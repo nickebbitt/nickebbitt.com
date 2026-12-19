@@ -15,3 +15,6 @@ hugo.linux
 
 # Amp orb portal registrations
 .amp/portals/*
+
+# OldRivs build output, copied in by the Pages workflow
+/static/oldrivs/
