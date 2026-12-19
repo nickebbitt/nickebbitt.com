@@ -5,7 +5,7 @@ export type Match = ({ kind: "fixture"; date: string } & Fixture) | ({ kind: "re
 
 export function MatchesSection({ fixtures, results }: { fixtures: Fixture[]; results: Result[] }) {
   const [latestExpanded, setLatestExpanded] = useState(false);
-  const now = Date.now();
+  const [now] = useState(() => Date.now());
   const time = (match: Match) => new Date(match.date).getTime();
   const matches: Match[] = [
     ...fixtures.map((fixture): Match => ({ ...fixture, kind: "fixture", date: fixture.scheduledAt })),
