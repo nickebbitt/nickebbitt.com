@@ -1,7 +1,7 @@
 [
   {
     "playerName": "Bailey",
-    "appearances": 10,
+    "appearances": 11,
     "goals": 0,
     "assists": 0,
     "cleanSheets": 4,
@@ -11,9 +11,9 @@
   },
   {
     "playerName": "Luca",
-    "appearances": 8,
+    "appearances": 9,
     "goals": 0,
-    "assists": 3,
+    "assists": 2,
     "cleanSheets": 0,
     "coachesPlayerOfTheMatchAwards": 1,
     "parentsPlayerOfTheMatchAwards": 0,
@@ -21,7 +21,7 @@
   },
   {
     "playerName": "Reuben",
-    "appearances": 9,
+    "appearances": 10,
     "goals": 2,
     "assists": 3,
     "cleanSheets": 0,
@@ -31,7 +31,7 @@
   },
   {
     "playerName": "Archie W",
-    "appearances": 9,
+    "appearances": 10,
     "goals": 2,
     "assists": 0,
     "cleanSheets": 0,
@@ -41,8 +41,8 @@
   },
   {
     "playerName": "George",
-    "appearances": 10,
-    "goals": 8,
+    "appearances": 11,
+    "goals": 9,
     "assists": 7,
     "cleanSheets": 0,
     "coachesPlayerOfTheMatchAwards": 0,
@@ -51,7 +51,7 @@
   },
   {
     "playerName": "Jimi",
-    "appearances": 10,
+    "appearances": 11,
     "goals": 3,
     "assists": 3,
     "cleanSheets": 0,
@@ -61,8 +61,8 @@
   },
   {
     "playerName": "Kaydon",
-    "appearances": 10,
-    "goals": 8,
+    "appearances": 11,
+    "goals": 9,
     "assists": 1,
     "cleanSheets": 0,
     "coachesPlayerOfTheMatchAwards": 1,
@@ -71,7 +71,7 @@
   },
   {
     "playerName": "Jake",
-    "appearances": 10,
+    "appearances": 11,
     "goals": 3,
     "assists": 3,
     "cleanSheets": 0,
@@ -81,9 +81,9 @@
   },
   {
     "playerName": "Hamish",
-    "appearances": 10,
+    "appearances": 11,
     "goals": 5,
-    "assists": 5,
+    "assists": 6,
     "cleanSheets": 0,
     "coachesPlayerOfTheMatchAwards": 1,
     "parentsPlayerOfTheMatchAwards": 2,
@@ -91,8 +91,8 @@
   },
   {
     "playerName": "Theo",
-    "appearances": 8,
-    "goals": 2,
+    "appearances": 9,
+    "goals": 3,
     "assists": 2,
     "cleanSheets": 0,
     "coachesPlayerOfTheMatchAwards": 1,
@@ -101,8 +101,8 @@
   },
   {
     "playerName": "Louie",
-    "appearances": 10,
-    "goals": 7,
+    "appearances": 11,
+    "goals": 8,
     "assists": 2,
     "cleanSheets": 0,
     "coachesPlayerOfTheMatchAwards": 1,
@@ -111,7 +111,7 @@
   },
   {
     "playerName": "Archie H",
-    "appearances": 9,
+    "appearances": 10,
     "goals": 4,
     "assists": 2,
     "cleanSheets": 0,

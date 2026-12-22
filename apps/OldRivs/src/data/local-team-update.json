@@ -436,7 +436,7 @@
       "scheduledAt": "2026-12-12T09:00:00.000Z",
       "opponent": "Crompton FC Academy U13 Crompton Juniors",
       "homeAway": "away",
-      "status": "scheduled",
+      "status": "postponed",
       "venue": "Crompton FC Academy U8",
       "competition": "U13 Section D"
     },
@@ -445,7 +445,7 @@
       "scheduledAt": "2026-12-19T09:00:00.000Z",
       "opponent": "Bolton Wyresdale U13 Bolton Wyresdale AF",
       "homeAway": "home",
-      "status": "scheduled",
+      "status": "postponed",
       "competition": "U13 Section D"
     },
     {
@@ -615,84 +615,84 @@
   "playerStatistics": [
     {
       "playerName": "Bailey",
-      "appearances": 10,
+      "appearances": 11,
       "goals": 0,
       "assists": 0,
       "season": "2026/27"
     },
     {
       "playerName": "Luca",
-      "appearances": 8,
+      "appearances": 9,
       "goals": 0,
-      "assists": 3,
+      "assists": 2,
       "season": "2026/27"
     },
     {
       "playerName": "Reuben",
-      "appearances": 9,
+      "appearances": 10,
       "goals": 2,
       "assists": 3,
       "season": "2026/27"
     },
     {
       "playerName": "Archie W",
-      "appearances": 9,
+      "appearances": 10,
       "goals": 2,
       "assists": 0,
       "season": "2026/27"
     },
     {
       "playerName": "George",
-      "appearances": 10,
-      "goals": 8,
+      "appearances": 11,
+      "goals": 9,
       "assists": 7,
       "season": "2026/27"
     },
     {
       "playerName": "Jimi",
-      "appearances": 10,
+      "appearances": 11,
       "goals": 3,
       "assists": 3,
       "season": "2026/27"
     },
     {
       "playerName": "Kaydon",
-      "appearances": 10,
-      "goals": 8,
+      "appearances": 11,
+      "goals": 9,
       "assists": 1,
       "season": "2026/27"
     },
     {
       "playerName": "Jake",
-      "appearances": 10,
+      "appearances": 11,
       "goals": 3,
       "assists": 3,
       "season": "2026/27"
     },
     {
       "playerName": "Hamish",
-      "appearances": 10,
+      "appearances": 11,
       "goals": 5,
-      "assists": 5,
+      "assists": 6,
       "season": "2026/27"
     },
     {
       "playerName": "Theo",
-      "appearances": 8,
-      "goals": 2,
+      "appearances": 9,
+      "goals": 3,
       "assists": 2,
       "season": "2026/27"
     },
     {
       "playerName": "Louie",
-      "appearances": 10,
-      "goals": 7,
+      "appearances": 11,
+      "goals": 8,
       "assists": 2,
       "season": "2026/27"
     },
     {
       "playerName": "Archie H",
-      "appearances": 9,
+      "appearances": 10,
       "goals": 4,
       "assists": 2,
       "season": "2026/27"
