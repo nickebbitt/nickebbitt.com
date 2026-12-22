@@ -31,7 +31,16 @@ const localUpdateSchema = z.object({
   })),
   standings: z.array(leagueEntrySchema),
   playerStatistics: z.array(playerStatisticSchema)
-}).strict();
+}).strict().superRefine((update, context) => {
+  // Season goal and assist totals are typed by hand, so they must agree with the per-match contributions.
+  const contributions = update.matches.flatMap((item) => item.contributions ?? []);
+  update.playerStatistics.forEach((player, index) => {
+    const counts = { goals: contributions.filter((goal) => goal.scorer === player.playerName).length, assists: contributions.filter((goal) => goal.assist === player.playerName).length };
+    for (const field of ["goals", "assists"] as const) {
+      if (player[field] !== counts[field]) context.addIssue({ code: "custom", message: `${player.playerName} has ${player[field]} ${field} in playerStatistics but ${counts[field]} in match contributions.`, path: ["playerStatistics", index, field] });
+    }
+  });
+});
 
 export type LocalTeamUpdate = z.infer<typeof localUpdateSchema>;
 

@@ -30,7 +30,7 @@ describe("createPublishedLocalData", () => {
       standings: [],
       playerStatistics: [
         { playerName: "Bailey", appearances: 2, goals: 0, assists: 0, season: "2026/27" },
-        { playerName: "George", appearances: 2, goals: 2, assists: 0, season: "2026/27" }
+        { playerName: "George", appearances: 2, goals: 0, assists: 0, season: "2026/27" }
       ]
     });
 
@@ -84,5 +84,24 @@ describe("createPublishedLocalData", () => {
       { id: "home", venue: "Home Ground", venuePostcode: "BL6 7SF" },
       { id: "away-without-venue", venue: undefined, venuePostcode: undefined }
     ]);
+  });
+
+  it("rejects season goal and assist totals that disagree with the match contributions", () => {
+    const update = (goals: number, assists: number) => ({
+      team: { displayName: "Old Rivingtonians Under 13s", sourceTeamReference: "ORFC U13" },
+      matches: [
+        { matchId: "a", scheduledAt: "2026-10-04T10:00:00.000Z", completedAt: "2026-10-04", opponent: "Rivals", homeAway: "home", status: "confirmed", teamScore: 2, opponentScore: 0, contributions: [{ scorer: "Theo", assist: "Luca" }, { scorer: "Own goal" }] },
+        { matchId: "b", scheduledAt: "2026-10-11T10:00:00.000Z", completedAt: "2026-10-11", opponent: "More rivals", homeAway: "away", status: "confirmed", teamScore: 1, opponentScore: 1, contributions: [{ scorer: "Theo" }] }
+      ],
+      standings: [],
+      playerStatistics: [
+        { playerName: "Theo", appearances: 2, goals, assists: 0, season: "2026/27" },
+        { playerName: "Luca", appearances: 2, goals: 0, assists, season: "2026/27" }
+      ]
+    });
+
+    expect(() => createPublishedLocalData(update(2, 1))).not.toThrow();
+    expect(() => createPublishedLocalData(update(1, 1))).toThrow("Theo has 1 goals in playerStatistics but 2 in match contributions.");
+    expect(() => createPublishedLocalData(update(2, 2))).toThrow("Luca has 2 assists in playerStatistics but 1 in match contributions.");
   });
 });

@@ -19,6 +19,7 @@ Nick Ebbitt's personal site: a Hugo blog, plus the OldRivs team hub, a small Rea
 
 - A public, read-only hub for a children's football team: fixtures, results, league table and approved player statistics. Never add personal information about players, such as contact details or dates of birth; only approved display names and aggregate stats.
 - To update team data, edit only `src/data/local-team-update.json`, then run `npm run publish:local-data`. It validates everything and rewrites the generated files in `src/data/`; don't hand-edit those. `apps/OldRivs/README.md` covers the data format, team short names and venues.
+- Season totals in `playerStatistics` are typed by hand, so adding a result means updating them in the same edit: add 1 to `appearances` for each player who played, and add the match's goals and assists to each scorer and assister. Clean sheets and player-of-the-match totals are computed by the publish step. If you don't know who played, ask Nick for the team sheet before publishing. The publish step fails when a player's `goals` or `assists` differ from their count across every match's `contributions`; report the mismatch to Nick instead of guessing which side is right.
 - Checks, from `apps/OldRivs`: `npm run lint`, `npm run format:check`, `npm test`, `npm run test:e2e` (Playwright, Chromium), `npm run build`. CI uses Node 22.
 - Commit subjects for app changes start with `OldRivs:`, such as "OldRivs: mark Little Lever and Moss Bank games as postponed".
 
