@@ -27,3 +27,4 @@ Nick Ebbitt's personal site: a Hugo blog, plus the OldRivs team hub, a small Rea
 
 - `.agents/setup` prepares a fresh Amp orb: Hugo, the theme submodule, OldRivs npm dependencies and Playwright's Chromium.
 - Keep blog work and OldRivs work on separate branches and in separate commits; they deploy together from `main`.
+- Agent commits are checked by `scripts/guardrails/format-check-before-commit.mjs`, through a Claude Code hook (`.claude/settings.json`) and an Amp plugin (`.amp/plugins/`). It blocks a commit while any changed OldRivs file fails `prettier --check`; run the `prettier --write` command it prints, then commit again. Use it as a git pre-commit hook with the `--staged` flag.
