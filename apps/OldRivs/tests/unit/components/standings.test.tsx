@@ -26,7 +26,9 @@ describe("StandingsSection", () => {
 
     expect(screen.getByText("Old Rivingtonians Under 13s")).toBeInTheDocument();
     expect(screen.getByText("21")).toBeInTheDocument();
-    expect(container.querySelector(".team-row")).toHaveTextContent("Old Rivingtonians Under 13s");
+    expect(container.querySelector(".team-row")).toHaveTextContent(
+      "Old Rivingtonians Under 13s"
+    );
   });
 
   it("explains when a current league table is unavailable", () => {
@@ -40,6 +42,8 @@ describe("StandingsSection", () => {
       />
     );
 
-    expect(screen.getByRole("status")).toHaveTextContent("A current league table has not been published.");
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "A current league table has not been published."
+    );
   });
 });
