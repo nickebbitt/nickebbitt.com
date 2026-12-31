@@ -1,4 +1,9 @@
-import { snapshotSchema, type Fixture, type PlayerStatistic, type TeamHubSnapshot } from "../data/schema";
+import {
+  snapshotSchema,
+  type Fixture,
+  type PlayerStatistic,
+  type TeamHubSnapshot
+} from "../data/schema";
 
 export function upcomingFixtures(fixtures: Fixture[]): Fixture[] {
   return fixtures
@@ -7,12 +12,19 @@ export function upcomingFixtures(fixtures: Fixture[]): Fixture[] {
 }
 
 export function publishedFixtures(fixtures: Fixture[]): Fixture[] {
-  return [...fixtures].sort((left, right) => left.scheduledAt.localeCompare(right.scheduledAt));
+  return [...fixtures].sort((left, right) =>
+    left.scheduledAt.localeCompare(right.scheduledAt)
+  );
 }
 
-export function sortedPlayerStatistics(statistics: PlayerStatistic[]): PlayerStatistic[] {
+export function sortedPlayerStatistics(
+  statistics: PlayerStatistic[]
+): PlayerStatistic[] {
   return [...statistics].sort(
-    (left, right) => right.goals - left.goals || right.assists - left.assists || left.playerName.localeCompare(right.playerName)
+    (left, right) =>
+      right.goals - left.goals ||
+      right.assists - left.assists ||
+      left.playerName.localeCompare(right.playerName)
   );
 }
 

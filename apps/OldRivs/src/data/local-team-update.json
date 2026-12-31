@@ -58,9 +58,7 @@
         }
       ],
       "coachesPlayerOfTheMatch": "Hamish",
-      "parentsPlayersOfTheMatch": [
-        "Reuben"
-      ]
+      "parentsPlayersOfTheMatch": ["Reuben"]
     },
     {
       "matchId": "result-at-eagles",
@@ -77,9 +75,7 @@
         }
       ],
       "coachesPlayerOfTheMatch": "Archie W",
-      "parentsPlayersOfTheMatch": [
-        "George"
-      ]
+      "parentsPlayersOfTheMatch": ["George"]
     },
     {
       "matchId": "result-crompton",
@@ -106,9 +102,7 @@
         }
       ],
       "coachesPlayerOfTheMatch": "Archie W",
-      "parentsPlayersOfTheMatch": [
-        "Louie"
-      ]
+      "parentsPlayersOfTheMatch": ["Louie"]
     },
     {
       "matchId": "result-bolton-w",
@@ -156,9 +150,7 @@
         }
       ],
       "coachesPlayerOfTheMatch": "Luca, Archie H",
-      "parentsPlayersOfTheMatch": [
-        "Jimi"
-      ]
+      "parentsPlayersOfTheMatch": ["Jimi"]
     },
     {
       "matchId": "result-oxford-grove",
@@ -192,9 +184,7 @@
         }
       ],
       "coachesPlayerOfTheMatch": "Theo",
-      "parentsPlayersOfTheMatch": [
-        "George"
-      ]
+      "parentsPlayersOfTheMatch": ["George"]
     },
     {
       "matchId": "fixture-abraham-moss-2026-10-10",
@@ -242,10 +232,7 @@
         }
       ],
       "coachesPlayerOfTheMatch": "Bailey",
-      "parentsPlayersOfTheMatch": [
-        "Reuben",
-        "George"
-      ]
+      "parentsPlayersOfTheMatch": ["Reuben", "George"]
     },
     {
       "matchId": "fixture-hindley-2026-10-17",
@@ -276,9 +263,7 @@
         }
       ],
       "coachesPlayerOfTheMatch": "Jake",
-      "parentsPlayersOfTheMatch": [
-        "Hamish"
-      ]
+      "parentsPlayersOfTheMatch": ["Hamish"]
     },
     {
       "matchId": "fixture-little-lever-2026-10-24",
@@ -318,9 +303,7 @@
         }
       ],
       "coachesPlayerOfTheMatch": "Archie H",
-      "parentsPlayersOfTheMatch": [
-        "Jimi"
-      ]
+      "parentsPlayersOfTheMatch": ["Jimi"]
     },
     {
       "matchId": "fixture-daisy-hill-2026-11-07",
@@ -360,9 +343,7 @@
         }
       ],
       "coachesPlayerOfTheMatch": "Archie W",
-      "parentsPlayersOfTheMatch": [
-        "Hamish"
-      ]
+      "parentsPlayersOfTheMatch": ["Hamish"]
     },
     {
       "matchId": "fixture-north-walkden-2026-11-14",
@@ -386,9 +367,7 @@
         }
       ],
       "coachesPlayerOfTheMatch": "Kaydon",
-      "parentsPlayersOfTheMatch": [
-        "Reuben"
-      ]
+      "parentsPlayersOfTheMatch": ["Reuben"]
     },
     {
       "matchId": "fixture-moss-bank-2026-11-28",
@@ -426,9 +405,7 @@
         }
       ],
       "coachesPlayerOfTheMatch": "Louie",
-      "parentsPlayersOfTheMatch": [
-        "Bailey"
-      ],
+      "parentsPlayersOfTheMatch": ["Bailey"],
       "competition": "U13 Section D"
     },
     {

@@ -34,12 +34,22 @@ export const resultSchema = z
     status: z.enum(["confirmed", "pending"])
   })
   .superRefine((value, context) => {
-    const scoresPresent = value.teamScore !== undefined && value.opponentScore !== undefined;
+    const scoresPresent =
+      value.teamScore !== undefined && value.opponentScore !== undefined;
     if (value.status === "confirmed" && !scoresPresent) {
-      context.addIssue({ code: "custom", message: "Confirmed results require both scores." });
+      context.addIssue({
+        code: "custom",
+        message: "Confirmed results require both scores."
+      });
     }
-    if (value.status === "pending" && (value.teamScore !== undefined || value.opponentScore !== undefined)) {
-      context.addIssue({ code: "custom", message: "Pending results cannot contain scores." });
+    if (
+      value.status === "pending" &&
+      (value.teamScore !== undefined || value.opponentScore !== undefined)
+    ) {
+      context.addIssue({
+        code: "custom",
+        message: "Pending results cannot contain scores."
+      });
     }
   });
 
@@ -61,11 +71,28 @@ export const standingsSchema = z
     entries: z.array(leagueEntrySchema)
   })
   .superRefine((value, context) => {
-    if (["stale", "unavailable"].includes(value.status) && !value.statusMessage) {
-      context.addIssue({ code: "custom", message: "Unavailable and stale standings need a status message." });
+    if (
+      ["stale", "unavailable"].includes(value.status) &&
+      !value.statusMessage
+    ) {
+      context.addIssue({
+        code: "custom",
+        message: "Unavailable and stale standings need a status message."
+      });
     }
-    if (value.status !== "unavailable" && value.entries.some((entry, index) => value.entries.findIndex((other) => other.position === entry.position) !== index)) {
-      context.addIssue({ code: "custom", message: "League positions must be unique." });
+    if (
+      value.status !== "unavailable" &&
+      value.entries.some(
+        (entry, index) =>
+          value.entries.findIndex(
+            (other) => other.position === entry.position
+          ) !== index
+      )
+    ) {
+      context.addIssue({
+        code: "custom",
+        message: "League positions must be unique."
+      });
     }
   });
 
@@ -95,8 +122,14 @@ export const snapshotSchema = z
         statusMessage: z.string().min(1).optional()
       })
       .superRefine((value, context) => {
-        if (["stale", "unavailable"].includes(value.status) && !value.statusMessage) {
-          context.addIssue({ code: "custom", message: "Stale and unavailable sources need a status message." });
+        if (
+          ["stale", "unavailable"].includes(value.status) &&
+          !value.statusMessage
+        ) {
+          context.addIssue({
+            code: "custom",
+            message: "Stale and unavailable sources need a status message."
+          });
         }
       }),
     fixtures: z.array(fixtureSchema),
@@ -104,11 +137,27 @@ export const snapshotSchema = z
     standings: standingsSchema
   })
   .superRefine((value, context) => {
-    if (value.fixtures.some((fixture, index) => value.fixtures.findIndex((other) => other.id === fixture.id) !== index)) {
-      context.addIssue({ code: "custom", message: "Fixture IDs must be unique." });
+    if (
+      value.fixtures.some(
+        (fixture, index) =>
+          value.fixtures.findIndex((other) => other.id === fixture.id) !== index
+      )
+    ) {
+      context.addIssue({
+        code: "custom",
+        message: "Fixture IDs must be unique."
+      });
     }
-    if (value.results.some((result, index) => value.results.findIndex((other) => other.id === result.id) !== index)) {
-      context.addIssue({ code: "custom", message: "Result IDs must be unique." });
+    if (
+      value.results.some(
+        (result, index) =>
+          value.results.findIndex((other) => other.id === result.id) !== index
+      )
+    ) {
+      context.addIssue({
+        code: "custom",
+        message: "Result IDs must be unique."
+      });
     }
   });
 
